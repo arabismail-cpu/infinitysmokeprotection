@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BigChange &amp; Infinity Smoke Protection | Discovery &amp; Demo Summary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bc-navy:#0D1B4B;
+    --bc-blue:#1E40C8;
+    --bc-sky:#3A8BFF;
+    --ink:#1B2340;
+    --muted:#5C6784;
+    --line:#E4E8F3;
+    --panel:#F6F8FD;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    background:#ffffff;
+    line-height:1.6;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+
+  /* ---------- Sticky recording banner ---------- */
+  .rec-banner{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:var(--bc-navy);
+    color:#fff;
+    padding:12px 24px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    font-size:14px;
+    flex-wrap:wrap;
+    text-align:center;
+    box-shadow:0 2px 12px rgba(13,27,75,0.25);
+  }
+  .rec-banner strong{font-weight:700;}
+  .rec-banner a{
+    background:var(--bc-sky);
+    color:var(--bc-navy);
+    font-weight:700;
+    padding:7px 18px;
+    border-radius:30px;
+    text-decoration:none;
+    white-space:nowrap;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .rec-banner a:hover{background:#ffffff;transform:translateY(-1px);}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:linear-gradient(135deg, var(--bc-navy) 0%, #142868 55%, var(--bc-blue) 100%);
+    color:#fff;
+    padding:56px 24px 64px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(58,139,255,0.25), transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(58,139,255,0.18), transparent 45%);
+    pointer-events:none;
+  }
+  .hero-inner{position:relative;max-width:900px;margin:0 auto;}
+  .logo{height:38px;margin:0 auto 34px;opacity:0.97;}
+  .hero-eyebrow{
+    display:inline-block;
+    font-size:12.5px;
+    letter-spacing:1.6px;
+    text-transform:uppercase;
+    font-weight:700;
+    color:var(--bc-sky);
+    background:rgba(58,139,255,0.12);
+    border:1px solid rgba(58,139,255,0.35);
+    padding:6px 16px;
+    border-radius:30px;
+    margin-bottom:22px;
+  }
+  .hero h1{
+    font-size:clamp(28px,4.2vw,44px);
+    font-weight:800;
+    margin:0 0 14px;
+    letter-spacing:-0.5px;
+  }
+  .hero p.sub{
+    font-size:16px;
+    color:#C7D2F0;
+    max-width:620px;
+    margin:0 auto;
+    font-weight:400;
+  }
+
+  /* ---------- Pain points / Solutions ---------- */
+  .ps-list{display:flex;flex-direction:column;gap:16px;}
+  .ps-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+    transition:box-shadow .2s ease;
+  }
+  .ps-row:hover{box-shadow:0 10px 26px rgba(13,27,75,0.08);}
+  .ps-problem,.ps-solution{
+    padding:22px 24px;
+    display:flex;
+    gap:14px;
+    align-items:flex-start;
+  }
+  .ps-problem{background:#fff;}
+  .ps-solution{background:var(--panel);border-left:1px solid var(--line);}
+  .ps-icon{
+    width:38px;height:38px;
+    border-radius:10px;
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .ps-problem .ps-icon{background:rgba(220,50,50,0.08);}
+  .ps-problem .ps-icon svg{stroke:#C0392B;width:20px;height:20px;}
+  .ps-solution .ps-icon{background:rgba(30,64,200,0.1);}
+  .ps-solution .ps-icon svg{stroke:var(--bc-blue);width:20px;height:20px;}
+  .ps-eyebrow{
+    font-size:10.5px;
+    font-weight:800;
+    letter-spacing:0.8px;
+    text-transform:uppercase;
+    margin-bottom:3px;
+  }
+  .ps-problem .ps-eyebrow{color:#C0392B;}
+  .ps-solution .ps-eyebrow{color:var(--bc-blue);}
+  .ps-title{font-weight:700;font-size:15px;color:var(--ink);margin-bottom:4px;}
+  .ps-desc{font-size:14px;color:var(--muted);}
+  @media(max-width:720px){
+    .ps-row{grid-template-columns:1fr;}
+    .ps-solution{border-left:none;border-top:1px solid var(--line);}
+  }
+
+  /* ---------- Other benefits ---------- */
+  .benefit-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+  }
+  .benefit-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-left:3px solid var(--bc-sky);
+    border-radius:10px;
+    padding:20px 20px 20px 18px;
+    display:flex;
+    gap:14px;
+    align-items:flex-start;
+    transition:box-shadow .15s ease, transform .15s ease;
+  }
+  .benefit-card:hover{box-shadow:0 10px 24px rgba(13,27,75,0.08);transform:translateY(-2px);}
+  .benefit-icon{
+    width:38px;height:38px;
+    border-radius:9px;
+    background:var(--bc-navy);
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+    margin-bottom:0;
+  }
+  .benefit-icon svg{width:19px;height:19px;stroke:#fff;}
+  .benefit-title{font-weight:800;font-size:14.5px;color:var(--bc-navy);margin-bottom:4px;letter-spacing:-0.1px;}
+  .benefit-desc{font-size:13px;color:var(--muted);line-height:1.5;}
+  @media(max-width:720px){
+    .benefit-grid{grid-template-columns:1fr;}
+  }
+
+  /* ---------- Section shell ---------- */
+  section{
+    max-width:1040px;
+    margin:0 auto;
+    padding:70px 24px;
+  }
+  .section-tag{
+    font-size:12.5px;
+    font-weight:700;
+    letter-spacing:1.4px;
+    text-transform:uppercase;
+    color:var(--bc-blue);
+    margin-bottom:10px;
+  }
+  h2.section-title{
+    font-size:clamp(22px,3vw,30px);
+    font-weight:800;
+    color:var(--bc-navy);
+    margin:0 0 8px;
+    letter-spacing:-0.3px;
+  }
+  .section-desc{
+    color:var(--muted);
+    font-size:15px;
+    max-width:640px;
+    margin-bottom:40px;
+  }
+  .fade{
+    opacity:0;
+    transform:translateY(24px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .fade.in{opacity:1;transform:translateY(0);}
+
+  /* ---------- Attendees ---------- */
+  .attendee-groups{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:24px;
+  }
+  .attendee-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:26px;
+  }
+  .attendee-card h3{
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    color:var(--bc-blue);
+    margin:0 0 18px;
+    font-weight:700;
+  }
+  .person{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:16px;
+  }
+  .person:last-child{margin-bottom:0;}
+  .avatar{
+    width:44px;height:44px;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--bc-blue),var(--bc-sky));
+    color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;
+    font-size:15px;
+    flex-shrink:0;
+  }
+  .person .p-name{font-weight:700;font-size:15px;color:var(--ink);}
+  .person .p-role{font-size:13px;color:var(--muted);}
+
+  /* ---------- Feature tabs ---------- */
+  .tabs-wrapper{
+    display:flex;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(13,27,75,0.06);
+  }
+  .tab-nav{
+    width:220px;
+    flex-shrink:0;
+    background:var(--bc-navy);
+    display:flex;
+    flex-direction:column;
+    padding:10px 0;
+  }
+  .tab-btn{
+    text-align:left;
+    background:none;
+    border:none;
+    color:#B7C2E8;
+    font-family:'Inter',sans-serif;
+    font-size:13.5px;
+    font-weight:600;
+    padding:14px 20px;
+    cursor:pointer;
+    border-left:3px solid transparent;
+    transition:background .15s ease,color .15s ease;
+  }
+  .tab-btn:hover{background:rgba(255,255,255,0.05);color:#fff;}
+  .tab-btn.active{
+    background:rgba(58,139,255,0.14);
+    color:#fff;
+    border-left:3px solid var(--bc-sky);
+  }
+  .tab-panels{flex:1;padding:32px 34px;min-height:280px;}
+  .tab-panel{display:none;}
+  .tab-panel.active{display:block;animation:fadeInPanel .35s ease;}
+  @keyframes fadeInPanel{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+  .tab-panel h3{
+    font-size:19px;
+    font-weight:800;
+    color:var(--bc-navy);
+    margin:0 0 6px;
+  }
+  .tab-panel .tab-sub{
+    font-size:14px;
+    color:var(--muted);
+    margin-bottom:18px;
+  }
+  .tab-panel ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;}
+  .tab-panel li{
+    display:flex;
+    gap:10px;
+    font-size:14.5px;
+    color:var(--ink);
+    align-items:flex-start;
+  }
+  .tab-panel li svg{width:18px;height:18px;flex-shrink:0;margin-top:2px;stroke:var(--bc-blue);}
+
+  @media(max-width:720px){
+    .tabs-wrapper{flex-direction:column;}
+    .tab-nav{
+      width:100%;
+      flex-direction:column;
+      padding:6px;
+    }
+    .tab-btn{border-left:none;border-radius:8px;padding:12px 16px;}
+    .tab-btn.active{border-left:none;background:var(--bc-blue);}
+    .tab-panels{padding:24px 20px;}
+    .attendee-groups{grid-template-columns:1fr;}
+  }
+
+  /* ---------- Pricing ---------- */
+  .pricing-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:34px 36px;
+  }
+  .pricing-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:24px;
+    margin-bottom:24px;
+  }
+  .price-block{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px;}
+  .price-block .amount{font-size:26px;font-weight:800;color:var(--bc-navy);}
+  .price-block .amount span{font-size:13px;font-weight:600;color:var(--muted);}
+  .price-block .desc{font-size:13.5px;color:var(--muted);margin-top:6px;}
+  .pricing-notes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;}
+  .pricing-notes li{display:flex;gap:10px;font-size:14.5px;color:var(--ink);align-items:flex-start;}
+  .pricing-notes li svg{width:17px;height:17px;flex-shrink:0;margin-top:3px;stroke:var(--bc-blue);}
+  @media(max-width:600px){.pricing-grid{grid-template-columns:1fr;}}
+
+  /* ---------- Partnership section ---------- */
+  .partnership-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:36px 38px;
+  }
+  .partnership-card p{
+    font-size:15px;
+    color:var(--ink);
+    margin:0 0 26px;
+    max-width:700px;
+  }
+  .video-links{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+  }
+  .video-link{
+    display:block;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:12px;
+    overflow:hidden;
+    text-decoration:none;
+    color:var(--ink);
+    transition:box-shadow .15s ease, transform .15s ease;
+  }
+  .video-link:hover{box-shadow:0 12px 28px rgba(13,27,75,0.14);transform:translateY(-2px);}
+  .video-thumb{
+    position:relative;
+    width:100%;
+    aspect-ratio:16/9;
+    background:linear-gradient(135deg, var(--bc-navy) 0%, #142868 55%, var(--bc-blue) 100%);
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .video-thumb::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+      radial-gradient(circle at 20% 25%, rgba(58,139,255,0.25), transparent 45%),
+      radial-gradient(circle at 80% 80%, rgba(58,139,255,0.18), transparent 45%);
+  }
+  .yt-play{
+    position:relative;
+    width:64px;
+    height:46px;
+    transition:transform .15s ease;
+  }
+  .video-link:hover .yt-play{transform:scale(1.08);}
+  .video-caption{
+    padding:12px 14px;
+    font-size:13.5px;
+    font-weight:600;
+    color:var(--ink);
+  }
+  @media(max-width:720px){
+    .video-links{grid-template-columns:1fr;}
+  }
+
+  /* ---------- Recording CTA ---------- */
+  .rec-cta{
+    background:linear-gradient(135deg,var(--bc-navy),var(--bc-blue));
+    border-radius:20px;
+    padding:44px 40px;
+    color:#fff;
+    text-align:center;
+  }
+  .rec-cta h2{font-size:24px;font-weight:800;margin:0 0 10px;}
+  .rec-cta p{color:#C7D2F0;font-size:14.5px;margin:0 0 24px;max-width:520px;margin-left:auto;margin-right:auto;}
+  .rec-cta a{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:#fff;
+    color:var(--bc-navy);
+    font-weight:700;
+    font-size:14.5px;
+    padding:13px 30px;
+    border-radius:30px;
+    text-decoration:none;
+    transition:transform .15s ease;
+  }
+  .rec-cta a:hover{transform:translateY(-2px);}
+
+  /* ---------- Next steps ---------- */
+  .next-card{
+    background:var(--bc-navy);
+    border-radius:20px;
+    padding:40px 40px 44px;
+    color:#fff;
+  }
+  .next-card .section-tag{color:var(--bc-sky);}
+  .next-card h2{color:#fff;}
+  .next-card .section-desc{color:#AEBBE0;}
+  .next-list{list-style:none;margin:0;padding:0;counter-reset:step;display:flex;flex-direction:column;gap:20px;}
+  .next-list li{
+    display:flex;
+    gap:18px;
+    align-items:flex-start;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:12px;
+    padding:18px 20px;
+  }
+  .next-num{
+    counter-increment:step;
+    width:32px;height:32px;
+    border-radius:50%;
+    background:var(--bc-sky);
+    color:var(--bc-navy);
+    font-weight:800;
+    font-size:14px;
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .next-num::before{content:counter(step);}
+  .next-title{font-weight:700;font-size:15px;margin-bottom:3px;}
+  .next-desc{font-size:14px;color:#C7D2F0;}
+
+  /* ---------- Footer ---------- */
+  footer{
+    background:var(--bc-navy);
+    color:#C7D2F0;
+    padding:50px 24px 34px;
+    margin-top:20px;
+  }
+  .footer-inner{
+    max-width:1040px;
+    margin:0 auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:24px;
+    border-bottom:1px solid rgba(255,255,255,0.12);
+    padding-bottom:30px;
+  }
+  .footer-logo{height:26px;opacity:0.95;}
+  .footer-contact{text-align:right;font-size:13.5px;line-height:1.8;}
+  .footer-contact b{color:#fff;font-size:14.5px;}
+  .footer-contact a{color:var(--bc-sky);text-decoration:none;}
+  .footer-bottom{
+    max-width:1040px;
+    margin:22px auto 0;
+    font-size:12.5px;
+    color:#8894BE;
+    text-align:center;
+  }
+  @media(max-width:600px){
+    .footer-inner{flex-direction:column;text-align:center;}
+    .footer-contact{text-align:center;}
+  }
+</style>
+</head>
+<body>
+
+<div class="rec-banner">
+  <span>🎥 <strong>Meeting Recording:</strong> Discovery &amp; Demo call with Infinity Smoke Protection</span>
+  <a href="https://copilot.clari.com/guest/sharedCall/6a47a1ea49070b5fccf202a4" target="_blank" rel="noopener">Watch Recording</a>
+</div>
+
+<div class="hero">
+  <div class="hero-inner">
+    <img class="logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABegAAAGkCAYAAABKE8WZAAAW4klEQVR4nO3d2XLjRrOFUbBD7//KPBcO/q3D1sABwM7MWivC4StbQGGq+ghRl+v1ugEAAAAAAG97Krj/OWorAAAAAACA7wn0AAAAAAAQINADAAAAAECAQA8AAAAAAAECPQAAAAAABAj0AAAAAAAQINADAAAAAECAQA8AAAAAAAECPQAAAAAABAj0AAAAAAAQINADAAAAAECAQA8AAAAAAAECPQAAAAAABAj0AAAAAAAQINADAAAAAECAQA8AAAAAAAECPQAAAAAABAj0AAAAAAAQINADAAAAAECAQA8AAAAAAAECPQAAAAAABAj0AAAAAAAQINADAAAAAECAQA8AAAAAAAECPQAAAAAABAj0AAAAAAAQINADAAAAAECAQA8AAAAAAAECPQAAAAAABAj0AAAAAAAQINADAAAAAECAQA8AAAAAAAECPQAAAAAABAj0AAAAAAAQINADAAAAAECAQA8AAAAAAAECPQAAAAAABAj0AAAAAAAQINADAAAAAECAQA8AAAAAAAECPQAAAAAABAj0AAAAAAAQINADAAAAAECAQA8AAAAAAAECPQAAAAAABAj0AAAAAAAQINADAAAAAECAQA8AAAAAAAECPQAAAAAABAj0AAAAAAAQINADAAAAAECAQA8AAAAAAAECPQAAAAAABAj0AAAAAAAQINADAAAAAECAQA8AAAAAAAECPQAAAAAABAj0AAAAAAAQINADAAAAAECAQA8AAAAAAAECPQAAAAAABAj0AAAAAAAQINADAAAAAECAQA8AAAAAAAECPQAAAAAABAj0AAAAAAAQINADAAAAAECAQA8AAAAAAAECPQAAAAAABAj0AAAAAAAQINADAAAAAECAQA8AAAAAAAECPQAAAAAABAj0AAAAAAAQINADAAAAAECAQA8AAAAAAAECPQAAAAAABAj0AAAAAAAQINADAAAAAECAQA8AAAAAAAECPQAAAAAABAj0AAAAAAAQINADAAAAAECAQA8AAAAAAAECPQAAAAAABAj0AAAAAAAQINADAAAAAECAQA8AAAAAAAECPQAAAAAABAj0AAAAAAAQINADAAAAAECAQA8AAAAAAAECPQAAAAAABAj0AAAAAAAQINADAAAAAECAQA8AAAAAAAEf6Q0g7preAFjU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" alt="BigChange">
+    <span class="hero-eyebrow">Discovery &amp; Demo Summary</span>
+    <h1>Building the Foundations for Infinity Smoke Protection</h1>
+    <p class="sub">A recap of what we covered with Cameron Clarke: your current setup, the BigChange walkthrough, and where we go from here.</p>
+  </div>
+</div>
+
+<section id="room" style="padding-top:64px;">
+  <div class="fade">
+    <div class="section-tag">The Attendees</div>
+    <h2 class="section-title">Who Was in the Room</h2>
+    <p class="section-desc">A quick record of who joined the call from each side.</p>
+    <div class="attendee-groups">
+      <div class="attendee-card">
+        <h3>Infinity Smoke Protection</h3>
+        <div class="person">
+          <div class="avatar">CC</div>
+          <div>
+            <div class="p-name">Cameron Clarke</div>
+            <div class="p-role">Co-Founder &amp; Director</div>
+          </div>
+        </div>
+      </div>
+      <div class="attendee-card">
+        <h3>BigChange</h3>
+        <div class="person">
+          <div class="avatar">AI</div>
+          <div>
+            <div class="p-name">Arab Ismail</div>
+            <div class="p-role">Account Executive</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="challenges">
+  <div class="fade">
+    <div class="section-tag">Where You Are Today</div>
+    <h2 class="section-title">Your Current Challenges, and How BigChange Solves Them</h2>
+    <p class="section-desc">The pain points Cameron raised about running Infinity Smoke Protection day to day, matched against what BigChange does about each one.</p>
+    <div class="ps-list">
+
+      <div class="ps-row">
+        <div class="ps-problem">
+          <div class="ps-icon"><svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-4"/><path d="M13 3l7 7-7 7-4-4 4-4z"/></svg></div>
+          <div>
+            <div class="ps-eyebrow">The Problem</div>
+            <div class="ps-title">No Central System in Place</div>
+            <div class="ps-desc">Four months into trading, everything runs off scattered desktop folders per customer, cloud storage, RAMS and reports with no dedicated field service platform tying it together.</div>
+          </div>
+        </div>
+        <div class="ps-solution">
+          <div class="ps-icon"><svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <div>
+            <div class="ps-eyebrow">How BigChange Solves It</div>
+            <div class="ps-title">One Connected Platform</div>
+            <div class="ps-desc">CRM, scheduling, quoting, job reports and worksheets all live in a single system, replacing the folders, Word docs and spreadsheets currently doing that job.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ps-row">
+        <div class="ps-problem">
+          <div class="ps-icon"><svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12h6M9 16h6M9 8h6M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z"/></svg></div>
+          <div>
+            <div class="ps-eyebrow">The Problem</div>
+            <div class="ps-title">Manual, Long-Winded Quoting</div>
+            <div class="ps-desc">Pricing lives on an Excel spreadsheet, gets copied line by line into a Word document, then exported as a PDF for every single quote.</div>
+          </div>
+        </div>
+        <div class="ps-solution">
+          <div class="ps-icon"><svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <div>
+            <div class="ps-eyebrow">How BigChange Solves It</div>
+            <div class="ps-title">Quotes Built in Minutes</div>
+            <div class="ps-desc">Quotes are built from your own live price list using predefined items and sets, on branded templates, and sent straight out for e-signature.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ps-row">
+        <div class="ps-problem">
+          <div class="ps-icon"><svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+          <div>
+            <div class="ps-eyebrow">The Problem</div>
+            <div class="ps-title">No Visibility of Job Costs</div>
+            <div class="ps-desc">Travel time, labour and materials aren't tracked against individual jobs, so real profitability per job is currently a blind spot.</div>
+          </div>
+        </div>
+        <div class="ps-solution">
+          <div class="ps-icon"><svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <div>
+            <div class="ps-eyebrow">How BigChange Solves It</div>
+            <div class="ps-title">Real-Time Job Costing</div>
+            <div class="ps-desc">Labour, travel and materials are tracked against every job automatically, so margin is visible instantly rather than worked out after the fact.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ps-row">
+        <div class="ps-problem">
+          <div class="ps-icon"><svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+          <div>
+            <div class="ps-eyebrow">The Problem</div>
+            <div class="ps-title">Scheduling Held in People's Heads</div>
+            <div class="ps-desc">Jobs are planned through Google Calendar, with engineer availability, location and competency tracked purely from Cameron and Sam's own knowledge.</div>
+          </div>
+        </div>
+        <div class="ps-solution">
+          <div class="ps-icon"><svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <div>
+            <div class="ps-eyebrow">How BigChange Solves It</div>
+            <div class="ps-title">A Live, Rules-Based Diary</div>
+            <div class="ps-desc">Drive times, live traffic, and each engineer's skills and certifications are factored into the schedule automatically, so it's not reliant on memory.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ps-row">
+        <div class="ps-problem">
+          <div class="ps-icon"><svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg></div>
+          <div>
+            <div class="ps-eyebrow">The Problem</div>
+            <div class="ps-title">Reports Rebuilt for Every Customer</div>
+            <div class="ps-desc">Each client wants something different, meaning asset lists and job reports are manually re-typed and formatted per customer, on top of an already stretched workload.</div>
+          </div>
+        </div>
+        <div class="ps-solution">
+          <div class="ps-icon"><svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <div>
+            <div class="ps-eyebrow">How BigChange Solves It</div>
+            <div class="ps-title">One Input, Any Output</div>
+            <div class="ps-desc">Engineers fill in the same worksheet every time, and the system automatically produces the correct job report layout for each customer, such as your Flatwoods or AWB formats.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ps-row">
+        <div class="ps-problem">
+          <div class="ps-icon"><svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a5 5 0 015 5c0 2-1.5 3-2 4.5-.3.9-.3 1.5-.3 2.5H9.3c0-1 0-1.6-.3-2.5-.5-1.5-2-2.5-2-4.5a5 5 0 015-5z"/><path d="M9 21h6M10 18h4"/></svg></div>
+          <div>
+            <div class="ps-eyebrow">The Problem</div>
+            <div class="ps-title">Single Point of Failure on Sensitive Sites</div>
+            <div class="ps-desc">A contact is currently building a bespoke back-end for the business, which is a risk given the sensitivity of MOJ prison site data and the reliance on one individual.</div>
+          </div>
+        </div>
+        <div class="ps-solution">
+          <div class="ps-icon"><svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <div>
+            <div class="ps-eyebrow">How BigChange Solves It</div>
+            <div class="ps-title">A Full Business Behind the Platform</div>
+            <div class="ps-desc">A self-service platform backed by a full company and 24/7 UK-based support, so you're never reliant on one person to build or maintain your systems.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="fade">
+    <div class="section-tag">The Walkthrough</div>
+    <h2 class="section-title">What We Showed You Today</h2>
+    <p class="section-desc">A tour of BigChange from both the office and the engineer's perspective, tailored to how Infinity Smoke Protection operates.</p>
+
+    <div class="tabs-wrapper">
+      <div class="tab-nav">
+        <button class="tab-btn active" data-tab="t1">Engineer App</button>
+        <button class="tab-btn" data-tab="t2">Scheduling &amp; Diary</button>
+        <button class="tab-btn" data-tab="t3">CRM &amp; Sites</button>
+        <button class="tab-btn" data-tab="t4">Quoting &amp; Job Costing</button>
+        <button class="tab-btn" data-tab="t5">Worksheets &amp; Job Cards</button>
+        <button class="tab-btn" data-tab="t6">Automations &amp; Reporting</button>
+        <button class="tab-btn" data-tab="t7">Vehicles, Fleet &amp; Map</button>
+      </div>
+      <div class="tab-panels">
+
+        <div class="tab-panel active" id="t1">
+          <h3>Engineer Mobile App</h3>
+          <p class="tab-sub">The single app your engineers use for everything, on Android or iOS.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Dashboard shows upcoming jobs, with a full job folder covering customer info, attachments and notes.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>One-tap site summary pulls up history from previous visits, including problem assets to watch for.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Unscheduled jobs nearby appear automatically, so an engineer who finishes early can pick up reactive work on the same site.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Absence requests, timesheets and two-way messaging with quick-reply options, all built in.</li>
+          </ul>
+        </div>
+
+        <div class="tab-panel" id="t2">
+          <h3>Scheduling &amp; Live Diary</h3>
+          <p class="tab-sub">Replacing the Google Calendar view with a proper live schedule.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Daily and weekly diary views per engineer, colour-coded by job status at a glance.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Live drive-time chevrons factor in real traffic, flagging if a job won't be reached on time.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Approved absences automatically block out the schedule so double-booking can't happen.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Skills and certifications are checked automatically, flagging if the wrong engineer is scheduled for a job.</li>
+          </ul>
+        </div>
+
+        <div class="tab-panel" id="t3">
+          <h3>CRM &amp; Site Intelligence</h3>
+          <p class="tab-sub">One customer database in place of spreadsheets and folders.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Customers and sites grouped and categorised, with a full contacts directory per site.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Geo-fenced site locations guide engineers to the exact parking or entry point, not just the postcode.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Billing contacts (such as the Ministry of Justice) can sit separately from the site contact, so invoicing always goes to the right place.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Access hours and site-specific notes are captured once and factored into scheduling automatically.</li>
+          </ul>
+        </div>
+
+        <div class="tab-panel" id="t4">
+          <h3>Quoting, Job Costing &amp; Invoicing</h3>
+          <p class="tab-sub">Replacing the Excel-to-Word-to-PDF process with one connected flow.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Quotes built from your own price list, with predefined items and sets to speed up repeat quoting.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Branded quote templates, sent for e-signature, with visibility of when a customer opens and accepts.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Accepted quotes convert straight into a job, carrying financial details through automatically.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Real-time job costing breaks down labour, travel and materials against every job, so margin is visible instantly.</li>
+          </ul>
+        </div>
+
+        <div class="tab-panel" id="t5">
+          <h3>Custom Worksheets &amp; Job Cards</h3>
+          <p class="tab-sub">Built to handle checklist-heavy jobs like battery backup and control panel checks.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Self-service worksheet builder: add prompts, photos, dropdowns and mandatory fields without needing BigChange to build it for you.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Conditional branching walks engineers through troubleshooting, for example battery type driving a different set of follow-up questions.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>RAMS can be enforced before an engineer is even allowed to clock into a job.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Photos are automatically timestamped and geo-tagged, and job cards can be generated in a different layout per customer, like the Flatwoods and AWB formats you use today.</li>
+          </ul>
+        </div>
+
+        <div class="tab-panel" id="t6">
+          <h3>Automations, Alerts &amp; Reporting</h3>
+          <p class="tab-sub">Taking the manual chasing out of the day-to-day, and surfacing the numbers behind the business.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Automated job confirmation emails and reminders, with a live map link for the customer to track the engineer's arrival.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Quotes sitting unaccepted, or jobs unconfirmed, automatically chase the customer and then flag you to step in.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Pre-built reports cover job profitability, forecasting and margins, exportable to Excel.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Just Ask, BigChange's built-in AI assistant, answers plain-English questions about your business data and can visualise the answer as a chart on demand.</li>
+          </ul>
+        </div>
+
+        <div class="tab-panel" id="t7">
+          <h3>Vehicles, Fleet &amp; Map View</h3>
+          <p class="tab-sub">Bringing vehicles, subcontractors and live operations onto one map.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Vehicle tracking is included at no extra cost, alongside enforced weekly vehicle safety checks and driver behaviour scoring.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Vehicle folders hold MOT, tax and insurance dates, with automatic reminders before they expire.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Live map view shows every engineer's location and journey, with real cost per journey based on mileage and fuel.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Upcoming jobs can be plotted on the map as colour-coded flags by job type, useful across your MOJ sites from Durham to the Midlands.</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="benefits">
+  <div class="fade">
+    <div class="section-tag">Beyond the Software</div>
+    <h2 class="section-title">Other Benefits We Discussed</h2>
+    <p class="section-desc">A few other reasons Cameron liked what he saw, beyond the platform walkthrough itself.</p>
+    <div class="benefit-grid">
+
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="10" r="1"/><circle cx="16" cy="10" r="1"/></svg></div>
+        <div>
+          <div class="benefit-title">Just Ask AI</div>
+          <div class="benefit-desc">Ask your business questions in plain English, get instant answers and charts. No spreadsheets required.</div>
+        </div>
+      </div>
+
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 9a4.5 4.5 0 10-8.79 1.36A5 5 0 006 20h12a4 4 0 001.5-7.7A4.5 4.5 0 0018.5 9z"/></svg></div>
+        <div>
+          <div class="benefit-title">24/7 UK Support</div>
+          <div class="benefit-desc">Real people, based in Leeds, answering the phone day or night.</div>
+        </div>
+      </div>
+
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 12h18M3 17h18"/></svg></div>
+        <div>
+          <div class="benefit-title">Your Own Business Platform</div>
+          <div class="benefit-desc">Separates the business from you and Sam personally, ready to scale, delegate, or sell.</div>
+        </div>
+      </div>
+
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 9h6v6H9z"/></svg></div>
+        <div>
+          <div class="benefit-title">Everything, From Day One</div>
+          <div class="benefit-desc">No modules, no upsells. Full platform access from the moment you go live.</div>
+        </div>
+      </div>
+
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 014-4h6a4 4 0 014 4v2"/><path d="M17 11l2 2 4-4"/></svg></div>
+        <div>
+          <div class="benefit-title">Refer &amp; Earn</div>
+          <div class="benefit-desc">Introduce a business like Adexe UK and earn 10% of their revenue for 4 years.</div>
+        </div>
+      </div>
+
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg></div>
+        <div>
+          <div class="benefit-title">One Platform, No Add-Ons</div>
+          <div class="benefit-desc">Tracking, CRM, quoting and reporting all included, so growth doesn't mean more software.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="partnership">
+  <div class="fade">
+    <div class="section-tag">The Relationship</div>
+    <h2 class="section-title">A Local Partnership, Not Just Software</h2>
+    <p class="section-desc">Over 200 people work from the BigChange office in Leeds, and the goal is to be more than a login and an onboarding call.</p>
+    <div class="partnership-card">
+      <p>As Arab put it on the call, software can be a faceless game. Everyone you deal with at BigChange is based in Leeds, and as Infinity Smoke Protection grows, that whole network is there to support you, whether that's a Teams call, a visit to the office, or joining one of the monthly customer workshops run for different industries. A few recent workshop sessions are below so you can see what that looks like in practice.</p>
+      <div class="video-links">
+        <a class="video-link" href="https://www.youtube.com/watch?v=0UbZup4uDhk" target="_blank" rel="noopener">
+          <div class="video-thumb">
+            <svg class="yt-play" viewBox="0 0 68 48"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.64 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#f00303"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+          </div>
+          <div class="video-caption">Customer Workshop</div>
+        </a>
+        <a class="video-link" href="https://www.youtube.com/watch?v=VCjylEE96S0" target="_blank" rel="noopener">
+          <div class="video-thumb">
+            <svg class="yt-play" viewBox="0 0 68 48"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.64 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#f00303"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+          </div>
+          <div class="video-caption">Transforming Customer Operations At Our Growth Workshop</div>
+        </a>
+        <a class="video-link" href="https://www.youtube.com/watch?v=BkQMz8lV56o" target="_blank" rel="noopener">
+          <div class="video-thumb">
+            <svg class="yt-play" viewBox="0 0 68 48"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.64 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#f00303"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+          </div>
+          <div class="video-caption">Identifying and Solving Problems at our Customer Success Workshop</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="fade">
+    <div class="section-tag">Investment</div>
+    <h2 class="section-title">Proposed Package</h2>
+    <div class="pricing-card">
+      <div class="pricing-grid">
+        <div class="price-block">
+          <div class="amount">£130<span>/month platform fee</span></div>
+          <div class="desc">Covers setup, onboarding and ongoing development. No upfront cost.</div>
+        </div>
+        <div class="price-block">
+          <div class="amount">£60<span>/month per licence</span></div>
+          <div class="desc">Reduced from the standard £79 per user rate, fixed for the full contract term.</div>
+        </div>
+      </div>
+      <ul class="pricing-notes">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Proposed at 6 licences in total: 4 engineers and 2 office users.</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Subcontractor licences are free of charge, billable at £1 per job used rather than a fixed monthly cost.</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Pricing fixed for a 3 year term, including the discounted rate on any additional licences added later.</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>First payment deferred by 60 days from sign-up, rather than the standard 30, giving you time to onboard and train before anything is due.</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Vehicle tracking included at no additional cost.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="recording">
+  <div class="fade rec-cta">
+    <h2>Watch the Full Recording</h2>
+    <p>Everything covered on the call, including the live BigChange walkthrough, is available to revisit or share with Sam.</p>
+    <a href="https://copilot.clari.com/guest/sharedCall/6a47a1ea49070b5fccf202a4" target="_blank" rel="noopener">▶ Watch the Recording</a>
+  </div>
+</section>
+
+<section id="next">
+  <div class="fade next-card">
+    <div class="section-tag">Moving Forward</div>
+    <h2 class="section-title">Next Steps</h2>
+    <p class="section-desc">What happens between now and our next conversation.</p>
+    <ul class="next-list">
+      <li>
+        <div class="next-num"></div>
+        <div>
+          <div class="next-title">Share the recording with Sam</div>
+          <div class="next-desc">Cameron will send the recording over the weekend so Sam can review the full BigChange walkthrough before the next call.</div>
+        </div>
+      </li>
+      <li>
+        <div class="next-num"></div>
+        <div>
+          <div class="next-title">Follow-up call: Monday, 2:30pm</div>
+          <div class="next-desc">A 30 minute call booked in with Cameron, with Sam invited to join, to answer any questions and look to move forward.</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <img class="footer-logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABegAAAGkCAYAAABKE8WZAAAW4klEQVR4nO3d2XLjRrOFUbBD7//KPBcO/q3D1sABwM7MWivC4StbQGGq+ghRl+v1ugEAAAAAAG97Krj/OWorAAAAAACA7wn0AAAAAAAQINADAAAAAECAQA8AAAAAAAECPQAAAAAABAj0AAAAAAAQINADAAAAAECAQA8AAAAAAAECPQAAAAAABAj0AAAAAAAQINADAAAAAECAQA8AAAAAAAECPQAAAAAABAj0AAAAAAAQINADAAAAAECAQA8AAAAAAAECPQAAAAAABAj0AAAAAAAQINADAAAAAECAQA8AAAAAAAECPQAAAAAABAj0AAAAAAAQINADAAAAAECAQA8AAAAAAAECPQAAAAAABAj0AAAAAAAQINADAAAAAECAQA8AAAAAAAECPQAAAAAABAj0AAAAAAAQINADAAAAAECAQA8AAAAAAAECPQAAAAAABAj0AAAAAAAQINADAAAAAECAQA8AAAAAAAECPQAAAAAABAj0AAAAAAAQINADAAAAAECAQA8AAAAAAAECPQAAAAAABAj0AAAAAAAQINADAAAAAECAQA8AAAAAAAECPQAAAAAABAj0AAAAAAAQINADAAAAAECAQA8AAAAAAAECPQAAAAAABAj0AAAAAAAQINADAAAAAECAQA8AAAAAAAECPQAAAAAABAj0AAAAAAAQINADAAAAAECAQA8AAAAAAAECPQAAAAAABAj0AAAAAAAQINADAAAAAECAQA8AAAAAAAECPQAAAAAABAj0AAAAAAAQINADAAAAAECAQA8AAAAAAAECPQAAAAAABAj0AAAAAAAQINADAAAAAECAQA8AAAAAAAECPQAAAAAABAj0AAAAAAAQINADAAAAAECAQA8AAAAAAAECPQAAAAAABAj0AAAAAAAQINADAAAAAECAQA8AAAAAAAECPQAAAAAABAj0AAAAAAAQINADAAAAAECAQA8AAAAAAAECPQAAAAAABAj0AAAAAAAQINADAAAAAECAQA8AAAAAAAECPQAAAAAABAj0AAAAAAAQINADAAAAAECAQA8AAAAAAAECPQAAAAAABAj0AAAAAAAQINADAAAAAECAQA8AAAAAAAECPQAAAAAABAj0AAAAAAAQINADAAAAAECAQA8AAAAAAAEf6Q0g7preAFjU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" alt="BigChange">
+    <div class="footer-contact">
+      <b>Arab Ismail</b><br>
+      Account Executive, BigChange<br>
+      07495 560046<br>
+      <a href="mailto:arab.ismail@bigchange.com">arab.ismail@bigchange.com</a>
+    </div>
+  </div>
+  <div class="footer-bottom">&copy; BigChange. This summary was prepared following our discovery and demo call with Infinity Smoke Protection.</div>
+</footer>
+
+<script>
+  // Tab switching
+  document.querySelectorAll('.tab-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        observer.unobserve(entry.target);
+      }
+    });
+  },{threshold:0.12});
+  document.querySelectorAll('.fade').forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>
